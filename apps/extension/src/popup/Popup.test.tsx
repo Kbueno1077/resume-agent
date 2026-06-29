@@ -70,6 +70,9 @@ describe("Popup", () => {
         }),
         openOptionsPage: vi.fn(),
       },
+      tabs: {
+        query: vi.fn().mockResolvedValue([{ url: "https://example.com/jobs/1" }]),
+      },
       storage: {
         sync: {
           get: syncGet,

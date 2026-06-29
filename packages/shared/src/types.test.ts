@@ -49,6 +49,15 @@ describe("validateJobPayload", () => {
       ),
     ).toMatch(/source/i);
   });
+
+  it("requires URL for extract but not for paste", () => {
+    expect(validateJobPayload(baseJob({ url: "", source: "extract" }))).toMatch(
+      /URL is required/i,
+    );
+    expect(
+      validateJobPayload(baseJob({ url: "", source: "paste" })),
+    ).toBeNull();
+  });
 });
 
 describe("slugifySegment", () => {

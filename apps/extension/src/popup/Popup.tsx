@@ -80,6 +80,7 @@ function openOptions() {
 
 export function Popup() {
   const [settings, setSettings] = useState<Settings | null>(null);
+  const [activeTabUrl, setActiveTabUrl] = useState("");
   const [extract, setExtract] = useState<JobExtractResult | null>(null);
   const [tab, setTab] = useState<Tab>("detected");
   const [pasteDescription, setPasteDescription] = useState("");
@@ -103,6 +104,12 @@ export function Popup() {
 
   useEffect(() => {
     void loadSettings().then(setSettings);
+    void chrome.tabs.query({ active: true, currentWindow: true }).then((tabs) => {
+      const url = tabs[0]?.url?.trim() ?? "";
+      if (url && !url.startsWith("chrome://") && !url.startsWith("chrome-extension://")) {
+        setActiveTabUrl(url);
+      }
+    });
     chrome.runtime.sendMessage({ type: "GET_LAST_EXTRACT" }, (res) => {
       if (res?.payload) {
         setExtract(res.payload as JobExtractResult);
@@ -137,7 +144,7 @@ export function Popup() {
       tab === "paste" ? pasteDescription : (extract?.description ?? "");
     const title = extract?.title ?? "Role";
     const company = extract?.company ?? "Company";
-    const url = extract?.url ?? "";
+    const url = extract?.url?.trim() || activeTabUrl;
     return jobToPayload(
       {
         title,
@@ -148,7 +155,7 @@ export function Popup() {
       },
       confirmed,
     );
-  }, [confirmed, extract, pasteDescription, tab]);
+  }, [activeTabUrl, confirmed, extract, pasteDescription, tab]);
 
   const canTailor =
     confirmed &&

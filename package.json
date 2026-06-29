@@ -6,7 +6,7 @@
     "build": "pnpm --filter @resume-agent/shared build && pnpm -r build",
     "typecheck": "pnpm --filter @resume-agent/shared build && pnpm -r typecheck",
     "test": "pnpm -r test",
-    "dev:api": "pnpm --filter @resume-agent/api dev",
+    "dev:api": "pnpm --filter @resume-agent/shared build && pnpm --filter @resume-agent/api dev",
     "dev:extension": "pnpm --filter @resume-agent/extension dev",
     "build:extension": "pnpm --filter @resume-agent/extension build"
   },
